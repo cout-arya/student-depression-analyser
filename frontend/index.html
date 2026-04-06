@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Depression Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Mental Health Check</h1>
+            <p>A machine learning-powered assessment tool for students.</p>
+        </header>
+
+        <div class="glass-panel main-content">
+            <form id="prediction-form">
+                <div class="form-grid">
+                    <!-- Personal Info -->
+                    <div class="input-group">
+                        <label for="Age">Age</label>
+                        <input type="number" id="Age" name="Age" required min="10" max="100" placeholder="e.g. 21">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Gender">Gender</label>
+                        <select id="Gender" name="Gender" required>
+                            <option value="">Select</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="City">City</label>
+                        <input type="text" id="City" name="City" required placeholder="e.g. Mumbai">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Degree">Degree</label>
+                        <select id="Degree" name="Degree" required>
+                            <option value="">Select Degree</option>
+                            <option value="Class 12">Class 12</option>
+                            <option value="B.Tech">B.Tech</option>
+                            <option value="BSc">BSc</option>
+                            <option value="BA">BA</option>
+                            <option value="B.Com">B.Com</option>
+                            <option value="MBA">MBA</option>
+                            <option value="MCA">MCA</option>
+                            <option value="MBBS">MBBS</option>
+                            <option value="M.Tech">M.Tech</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <!-- Academic/Work metrics -->
+                    <div class="input-group">
+                        <label for="Academic Pressure">Academic Pressure (1-5)</label>
+                        <input type="number" id="Academic Pressure" name="Academic Pressure" min="1" max="5" required>
+                    </div>
+
+
+                    <div class="input-group">
+                        <label for="CGPA">CGPA</label>
+                        <input type="number" id="CGPA" name="CGPA" step="0.01" min="0" max="10" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Work/Study Hours">Work/Study Hours (Daily)</label>
+                        <input type="number" id="Work/Study Hours" name="Work/Study Hours" min="0" max="24" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Study Satisfaction">Study Satisfaction (1-5)</label>
+                        <input type="number" id="Study Satisfaction" name="Study Satisfaction" min="1" max="5" required>
+                    </div>
+
+
+                    <!-- Lifestyle/Mental Metrics -->
+                    <div class="input-group">
+                        <label for="Sleep Duration">Sleep Duration</label>
+                        <select id="Sleep Duration" name="Sleep Duration" required>
+                            <option value="">Select</option>
+                            <option value="Less than 5 hours">Less than 5 hours</option>
+                            <option value="5-6 hours">5-6 hours</option>
+                            <option value="7-8 hours">7-8 hours</option>
+                            <option value="More than 8 hours">More than 8 hours</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Dietary Habits">Dietary Habits</label>
+                        <select id="Dietary Habits" name="Dietary Habits" required>
+                            <option value="">Select</option>
+                            <option value="Healthy">Healthy</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Unhealthy">Unhealthy</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Financial Stress">Financial Stress (1-5)</label>
+                        <input type="number" id="Financial Stress" name="Financial Stress" min="1" max="5" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="Family History of Mental Illness">Family History of Mental Illness</label>
+                        <select id="Family History of Mental Illness" name="Family History of Mental Illness" required>
+                            <option value="">Select</option>
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group full-width">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="suicidal_thoughts" value="Yes">
+                            Have you ever had suicidal thoughts?
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hidden inputs for constant / inferred variables -->
+                <input type="hidden" name="Profession" value="Student">
+
+                <button type="submit" id="submit-btn" class="glow-on-hover">Analyze Mental Health</button>
+            </form>
+            
+        </div>
+        
+        <!-- Results Modal -->
+        <div id="result-modal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <span class="close-modal">&times;</span>
+                <div id="result-content"></div>
+                <button class="try-again-btn">Perform Another Check</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>

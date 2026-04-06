@@ -1,0 +1,5 @@
+# Student Depression Detection
+
+
+# Mental Health Check
+A machine learning-powered assessment tool for students.
